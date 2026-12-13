@@ -4,6 +4,8 @@ Duckfolio 的 `/admin` 发布机制已经不依赖第三方 CMS。后台会通�
 
 ## 必要条件
 
+构建环境使用 Node.js 24.21.0 或更高版本及仓库指定的 pnpm，运行 `pnpm install --frozen-lockfile`。升级时只同步 `main` 的模板代码，保留 `deploy` 的 `posts/`、`photos/`（含 JSON 描述）、`content/media/`、`public/platform-config.json` 和站点图片。
+
 生产环境必须支持：
 
 - Next.js Route Handlers，也就是 `/api/admin/*` 这些服务端接口。
