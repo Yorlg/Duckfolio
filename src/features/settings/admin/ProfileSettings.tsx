@@ -3,6 +3,8 @@
 import type { SettingsSectionProps } from './section-props';
 import type { ProfileConfig } from '@/features/settings/types';
 import { Check } from 'lucide-react';
+import { Profile } from '@/features/profile/Profile';
+import { HOMEPAGE_STYLES } from '../homepage-styles';
 import { useTranslation } from 'react-i18next';
 import { Field } from '@/components/common/Field';
 import { cn } from '@/lib/utils';
@@ -60,12 +62,10 @@ export function ProfileSettings({
           {t('homepageStyle')}
         </legend>
         <div className="grid gap-3 sm:grid-cols-2">
-          {(['classic', 'minimal'] as const).map((style) => {
-            const selected =
-              (config.profile.style === 'minimal' ? 'minimal' : 'classic') ===
-              style;
+          {HOMEPAGE_STYLES.map((style) => {
+            const selected = config.profile.style === style;
             return (
-              <label key={style} className="relative cursor-pointer">
+              <label key={style} className="relative min-w-0 cursor-pointer">
                 <input
                   type="radio"
                   name="homepage-style"
@@ -84,48 +84,19 @@ export function ProfileSettings({
                 >
                   <div
                     aria-hidden="true"
-                    className="flex h-32 items-center justify-center gap-5 rounded-lg bg-background px-5"
+                    className="profile-preview @container relative isolate grid aspect-16/10 items-center overflow-hidden rounded-lg"
                   >
-                    {style === 'classic' && (
-                      <div className="size-20 shrink-0 rounded-xl bg-foreground/15" />
-                    )}
-                    <div className="flex w-24 flex-col gap-2">
-                      <div
-                        className={cn(
-                          'rounded bg-foreground/25',
-                          style === 'minimal' ? 'h-4 w-16' : 'h-3 w-20',
-                        )}
-                      />
-                      <div className="h-1.5 w-full rounded bg-foreground/10" />
-                      <div className="h-1.5 w-3/4 rounded bg-foreground/10" />
-                      <div className="mt-2 flex gap-2">
-                        {[0, 1, 2].map((index) => (
-                          <div
-                            key={index}
-                            className="size-2 rounded-full bg-foreground/20"
-                          />
-                        ))}
-                      </div>
-                    </div>
-                    {style === 'minimal' && (
-                      <div className="size-12 shrink-0 rounded-full bg-foreground/15" />
-                    )}
+                    <Profile config={config} previewStyle={style} />
                   </div>
                   <div className="mt-3 flex items-center justify-between gap-2 text-sm">
-                    <span>
-                      {t(
-                        style === 'classic'
-                          ? 'classicHomepageStyle'
-                          : 'minimalHomepageStyle',
-                      )}
-                    </span>
+                    <span>{t(`${style}HomepageStyle`)}</span>
                     <span
                       aria-hidden="true"
                       className={cn(
                         'flex size-5 shrink-0 items-center justify-center rounded-full border',
                         selected
                           ? 'border-foreground bg-foreground text-background'
-                          : 'border-border',
+                          : 'border-foreground/35',
                       )}
                     >
                       {selected && <Check className="size-3" />}

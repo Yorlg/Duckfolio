@@ -5,8 +5,21 @@ nav:
   projects: Projects
   photos: Photos
 profile:
-  greeting: "Hello, "
-  introduction: "I'm "
+  socialLinks: Social links
+  sprig:
+    welcome: Welcome to my personal homepage.
+    site: I built this site with <0/>.
+    siteWithProject: I built this site with <0/>.
+    terminal: I also work on <0/>, a web terminal.
+    project: I also work on <0/>.
+    notes: For short notes, see <0/>.
+    notebook: My notebook
+    contact: Find me on
+  visit:
+    links: Visit friends’ sites
+    blog: Read posts and notes
+    projects: Explore my projects
+    photos: Open the photo album
 links:
   heading: Friends
   description: Interesting people and their little corners of the internet.
@@ -75,9 +88,9 @@ admin:
   photoTooLarge: "{{name}}: photos must be 50 MB or smaller."
   dashboard: Dashboard
   homepageStyle: Homepage style
-  classicHomepageStyle: Classic — large portrait and introduction
-  minimalHomepageStyle: Minimal — text and small portrait
-  homepageStyleHint: Save to apply. GitHub deployments require a redeploy. Classic is the default.
+  sprigHomepageStyle: Paper Journal
+  minimalHomepageStyle: Pixel Meadow
+  homepageStyleHint: Paper Journal is the default. Save to apply. GitHub deployments require a redeploy.
   contentOverviewAndPublishingStatus: Content overview and publishing status.
   loadingOverviewData: Loading overview data...
   totalPosts: Total posts

@@ -2,6 +2,21 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { parseSettings } from '@/features/settings/schema';
 
+test('missing and retired homepage styles use the default without changing saved pixel layouts', () => {
+  assert.equal(parseSettings({}).profile.style, 'sprig');
+  assert.equal(
+    parseSettings({ profile: { name: 'Duck' } }).profile.style,
+    'sprig',
+  );
+  assert.equal(
+    parseSettings({ profile: { style: 'classic' } }).profile.style,
+    'sprig',
+  );
+  for (const style of ['minimal', 'sprig']) {
+    assert.equal(parseSettings({ profile: { style } }).profile.style, style);
+  }
+});
+
 test('settings retain compatible coercions while dropping stale avatar palettes and unrecognized fields', () => {
   const config = parseSettings({
     profile: {
@@ -20,7 +35,7 @@ test('settings retain compatible coercions while dropping stale avatar palettes 
     ],
   });
   assert.deepEqual(JSON.parse(JSON.stringify(config)), {
-    profile: { avatar: '/new.png', bio: '', name: '42', style: 'classic' },
+    profile: { avatar: '/new.png', bio: '', name: '42', style: 'sprig' },
     projectSections: [
       {
         title: 'Work',

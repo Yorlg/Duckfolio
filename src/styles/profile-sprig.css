@@ -1,0 +1,544 @@
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('/fonts/bricolage-grotesque.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:is(.site-shell, .profile-preview):has(.profile-sprig) {
+  --u: clamp(9px, 1vw, 10px);
+  --edge: clamp(23px, 2.9vw, 52px);
+  --top: clamp(23px, 3.5svh, 43px);
+  --paper: #fefefd;
+  --ink: #171918;
+  --copy: #494e4d;
+  --link: #131517;
+  --hair: #262c3222;
+  --sprig-accent: #35715f;
+  --tint: #f2f3f1;
+  --signature: #3d3020;
+  background: var(--paper);
+  color: var(--copy);
+  font-family:
+    'Bricolage Grotesque', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dark :is(.site-shell, .profile-preview):has(.profile-sprig) {
+  --paper: #171818;
+  --ink: #f2f2ef;
+  --copy: #bdc1bd;
+  --hair: #dce0e126;
+  --link: #e6e8e5;
+  --sprig-accent: #95c5ae;
+  --tint: #252827;
+  --signature: #f4ecdb;
+}
+
+.site-shell:has(.profile-sprig) {
+  min-height: max(100svh, 685px);
+
+  > header {
+    position: absolute;
+    padding: 0;
+    background: none;
+    backdrop-filter: none;
+  }
+
+  > main {
+    width: 100%;
+    padding: clamp(122px, 17.5svh, 202px) 0 0;
+  }
+
+  > footer {
+    display: none;
+  }
+
+  :is(a, button) {
+    transition:
+      color 230ms,
+      background-color 230ms,
+      text-decoration-color 230ms;
+    touch-action: manipulation;
+  }
+
+  :is(a, button):is(:hover, :focus-visible) {
+    color: var(--sprig-accent);
+    text-decoration-color: currentColor;
+  }
+
+  :is(a, button):focus-visible {
+    outline: 1.5px solid var(--sprig-accent);
+    outline-offset: 4px;
+  }
+}
+
+.sprig-header {
+  display: flex;
+  align-items: center;
+  height: calc(3.6 * var(--u));
+  margin: var(--top) calc(var(--edge) - 0.49 * var(--u)) 0 var(--edge);
+  font-size: calc(1.7 * var(--u));
+  font-weight: 460;
+  line-height: 1.2;
+}
+
+.sprig-mark {
+  width: calc(10.17 * var(--u));
+  margin-right: auto;
+  transform: translateX(-3%);
+  font-weight: 725;
+  letter-spacing: -0.04em;
+  color: var(--signature);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sprig-signature {
+  width: 100%;
+  height: auto;
+}
+
+.sprig-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(2.76 * var(--u));
+  margin-right: calc(2.62 * var(--u));
+  height: 100%;
+  white-space: nowrap;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: calc(100% + 1.42 * var(--u));
+    height: calc(1.56 * var(--u));
+    border-left: 1px solid var(--hair);
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+
+  svg {
+    display: none;
+  }
+
+  a span {
+    position: relative;
+  }
+
+  a span::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -0.35em;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 300ms;
+  }
+
+  a:is(:hover, :focus-visible) span::after {
+    transform: scaleX(1);
+  }
+}
+
+.sprig-header .site-controls {
+  gap: calc(0.41 * var(--u));
+  font-size: calc(1.95 * var(--u));
+  height: 100%;
+
+  button {
+    width: calc(3.23 * var(--u));
+    height: 100%;
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-size: inherit;
+    box-shadow: none;
+  }
+
+  svg {
+    width: 1em;
+    height: 1em;
+    stroke-width: 1.73;
+  }
+}
+
+.profile-sprig {
+  width: min(81%, 614px);
+  margin-inline: auto;
+  padding-bottom: 1.5em;
+  font-size: calc(1.75 * var(--u));
+  font-weight: 420;
+  line-height: 1.82;
+  overflow-wrap: anywhere;
+}
+
+.sprig-mast {
+  display: flex;
+  align-items: center;
+  gap: calc(1.5 * var(--u));
+  padding-right: 0.85em;
+}
+
+.sprig-name {
+  color: var(--ink);
+  font-size: calc(3.95 * var(--u));
+  font-weight: 725;
+  line-height: 1.18;
+  letter-spacing: -0.046em;
+}
+
+.sprig-portrait {
+  position: relative;
+  flex: none;
+  margin-left: calc(0.2 * var(--u));
+  width: calc(4.43 * var(--u));
+
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 0 0 calc(0.095 * var(--u)) var(--hair);
+  }
+
+  svg {
+    position: absolute;
+    left: 92%;
+    top: -13%;
+    width: 36%;
+    color: #ca8630;
+    stroke-width: 2.15;
+  }
+}
+
+.sprig-bio {
+  margin-top: calc(2.04 * var(--u));
+  line-height: 1.79;
+  letter-spacing: 0.022em;
+  white-space: pre-line;
+}
+
+.sprig-copy {
+  margin-top: calc(2.05 * var(--u));
+  line-height: 1.95;
+  line-break: strict;
+  letter-spacing: 0.003em;
+  text-wrap: pretty;
+}
+
+.sprig-badge,
+.sprig-notes {
+  display: inline-flex;
+  align-items: baseline;
+  max-width: 100%;
+  gap: 0.34em;
+  line-height: 1.44;
+  vertical-align: baseline;
+  color: var(--link);
+
+  svg {
+    flex: none;
+    width: 1em;
+    height: 1em;
+    color: var(--sprig-accent);
+    stroke-width: 1.75;
+    transform: translateY(0.075em);
+  }
+}
+
+.sprig-badge {
+  font-size: 0.94em;
+  font-weight: 530;
+  line-height: 1.42;
+  background: var(--tint);
+  padding: 0.026em 0.32em;
+  border-radius: 0.29em;
+
+  img {
+    width: 1.02em;
+    height: 1.02em;
+    transform: translateY(0.15em);
+  }
+
+  &:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--sprig-accent) 10%, var(--paper));
+  }
+}
+
+.sprig-notes {
+  text-decoration: underline 1px
+    color-mix(in srgb, currentColor 28%, transparent);
+  text-underline-offset: 0.32em;
+}
+
+.sprig-rule {
+  width: calc(5.5 * var(--u));
+  border-top: max(1px, 0.115 * var(--u)) solid var(--hair);
+  margin: calc(3.45 * var(--u)) 0 calc(3.4 * var(--u));
+}
+
+.sprig-contact :is(nav, div) {
+  margin: calc(0.39em + 1px) 0 0 -10px;
+  gap: clamp(6px, 1.02vw, 13px);
+}
+
+.sprig-contact .profile-social-link {
+  width: 44px;
+  height: 44px;
+  border-radius: 7px;
+  flex: none;
+  translate: none;
+
+  svg {
+    width: 24px;
+    height: 24px;
+    stroke-width: 1.67;
+  }
+}
+
+@media (width < 700px) {
+  .site-shell:has(.profile-sprig) {
+    --u: clamp(3.47px, 1vw, 4.5px);
+    --edge: clamp(18px, 6.6vw, 39px);
+    --top: clamp(19px, 3.73svh, 41px);
+    --gap: clamp(3px, 1.34vw, 9px);
+    min-height: max(100svh, clamp(660px, 183vw, 865px));
+
+    > main {
+      padding-top: clamp(109px, 16svh, 180px);
+    }
+
+    .sprig-header {
+      height: max(36px, 10 * var(--u));
+      margin-right: calc(var(--edge) - 1.54 * var(--u));
+    }
+
+    .sprig-mark {
+      width: clamp(65px, 20.9vw, 89px);
+    }
+
+    .sprig-signature {
+      stroke-width: 3.04;
+    }
+
+    .site-controls,
+    .sprig-menu {
+      gap: var(--gap);
+      font-size: calc(5.27 * var(--u));
+    }
+
+    .site-controls button,
+    .sprig-menu a {
+      width: calc(9 * var(--u));
+    }
+
+    .sprig-menu {
+      margin-right: calc(3.7 * var(--u));
+
+      &::after {
+        left: calc(100% + 1.75 * var(--u));
+        height: calc(4.65 * var(--u));
+      }
+
+      span {
+        display: none;
+      }
+
+      svg {
+        display: block;
+        width: 0.97em;
+        height: 0.97em;
+        stroke-width: 1.7;
+      }
+    }
+
+    .profile-sprig {
+      width: min(100% - var(--edge) * 2, 455px);
+      padding-bottom: calc(43 * var(--u));
+      font-size: calc(4.19 * var(--u));
+      line-height: 1.85;
+    }
+
+    .sprig-name {
+      font-size: calc(9.58 * var(--u));
+    }
+
+    .sprig-mast {
+      gap: calc(3.2 * var(--u));
+    }
+
+    .sprig-portrait {
+      width: calc(10.9 * var(--u));
+      margin-left: 0;
+
+      svg {
+        width: 39.5%;
+        stroke-width: 2.3;
+      }
+    }
+
+    .sprig-bio {
+      margin-top: calc(7.8 * var(--u));
+    }
+
+    .sprig-copy {
+      margin-top: calc(5.54 * var(--u));
+      line-height: 2.08;
+      letter-spacing: 0;
+    }
+
+    .sprig-rule {
+      width: calc(13.1 * var(--u));
+      margin: calc(10.5 * var(--u)) 0 calc(8.1 * var(--u));
+    }
+
+    .sprig-contact nav {
+      gap: clamp(6px, 2.3vw, 14px);
+      margin-top: 0.49em;
+    }
+
+    .profile-social-link svg {
+      width: 23px;
+      height: 23px;
+    }
+  }
+}
+
+@media (max-width: 356px) {
+  .site-shell:has(.profile-sprig) {
+    --gap: 4px;
+
+    .profile-sprig {
+      width: 89%;
+    }
+
+    .sprig-menu {
+      margin-right: 10px;
+
+      &::after {
+        display: none;
+      }
+    }
+  }
+}
+
+/* Use the same desktop composition, scaled to the settings card. */
+.profile-preview:has(.profile-sprig) {
+  --u: 1cqi;
+  --top: 2.5cqi;
+  --edge: 3cqi;
+  align-items: start;
+  pointer-events: none;
+
+  .sprig-header {
+    position: absolute;
+    inset: 0 0 auto;
+  }
+
+  .site-controls {
+    gap: 1.4cqi;
+    align-items: center;
+  }
+
+  .profile-sprig {
+    width: 56%;
+    margin-top: 10cqi;
+  }
+
+  .sprig-bio,
+  .sprig-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sprig-rule {
+    border-width: 0.12cqi 0 0;
+  }
+
+  .sprig-contact div {
+    gap: 1cqi;
+    margin: 0.6cqi 0 0 -1cqi;
+  }
+
+  .profile-social-link {
+    width: 4.4cqi;
+    height: 4.4cqi;
+
+    svg {
+      width: 2.4cqi;
+      height: 2.4cqi;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-shell .sprig-signature path {
+    stroke-dasharray: 100;
+    animation: sprig-write 2.6s cubic-bezier(0.4, 0.04, 0.52, 1) infinite
+      alternate;
+  }
+
+  .site-shell .sprig-portrait img {
+    transition: transform 400ms;
+
+    &:hover {
+      transform: rotate(9deg);
+    }
+  }
+
+  .sprig-contact a svg {
+    transition: transform 320ms cubic-bezier(0.25, 0.7, 0.3, 1);
+  }
+
+  .sprig-contact a:is(:hover, :focus-visible) svg {
+    transform: translateY(-1.8px);
+  }
+
+  .site-shell .profile-sprig > * {
+    animation: sprig-enter 680ms cubic-bezier(0.2, 0.66, 0.23, 1) backwards;
+
+    &:nth-child(2) {
+      animation-delay: 85ms;
+    }
+    &:nth-child(3) {
+      animation-delay: 150ms;
+    }
+    &:nth-child(4) {
+      animation-delay: 220ms;
+    }
+    &:nth-child(5) {
+      animation-delay: 290ms;
+    }
+    &:nth-child(6) {
+      animation-delay: 360ms;
+    }
+  }
+}
+
+@keyframes sprig-enter {
+  from {
+    transform: translateY(0.8em);
+    opacity: 0;
+  }
+}
+
+@keyframes sprig-write {
+  0%,
+  2% {
+    stroke-dashoffset: 99;
+  }
+  74%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}

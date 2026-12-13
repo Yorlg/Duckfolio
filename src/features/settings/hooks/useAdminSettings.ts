@@ -7,13 +7,14 @@ import { adminErrorKey, readAdminResponse } from '@/lib/admin-api';
 import { notify } from '@/lib/admin-notify';
 import { extractAvatarTheme } from '@/lib/extract-avatar-theme';
 import { validAvatarTheme } from '@/lib/avatar-theme';
+import { DEFAULT_HOMEPAGE_STYLE } from '../homepage-styles';
 
 const emptyConfig: ProfileConfig = {
   profile: {
     avatar: '/avatar.png',
     bio: '',
     name: '',
-    style: 'classic',
+    style: DEFAULT_HOMEPAGE_STYLE,
     theme: undefined,
   },
   projectSections: [],

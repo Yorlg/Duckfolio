@@ -1,38 +1,52 @@
-import { Circle } from 'lucide-react';
 import { ConfigIcon } from '@/features/settings/icon-registry';
 import type { SocialLink } from '@/features/settings/types';
-
 import { SocialLinkAnimation } from './SocialLinkAnimation';
+
 export function ProfileSocialLinks({
   links,
-  centered = false,
+  preview = false,
 }: {
   links: SocialLink[];
-  centered?: boolean;
+  preview?: boolean;
 }) {
   if (!links.length) return null;
+  if (preview) {
+    return (
+      <div className="flex">
+        {links.map(({ id, icon }, index) => (
+          <span
+            key={id || index}
+            className="profile-social-link flex items-center justify-center"
+          >
+            <ConfigIcon icon={icon} aria-hidden="true" />
+          </span>
+        ))}
+      </div>
+    );
+  }
   return (
-    <SocialLinkAnimation centered={centered}>
-      {links.map((link) => (
-        <a
-          key={link.id}
-          href={link.url}
-          target={link.url.startsWith('mailto:') ? undefined : '_blank'}
-          rel={
-            link.url.startsWith('mailto:') ? undefined : 'noopener noreferrer'
-          }
-          aria-label={link.platform}
-          title={link.platform}
-          className="profile-social-link inline-flex size-11 items-center justify-center rounded-full text-[#121212]/55 transition-colors hover:bg-[#121212]/5 hover:text-(--theme-primary) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground dark:text-white/60 dark:hover:bg-white/10 dark:hover:text-(--theme-secondary)"
-        >
-          <ConfigIcon
-            className="size-5"
-            fallback={Circle}
-            icon={link.icon}
-            svgClassName="[&_svg]:size-5"
-          />
-        </a>
-      ))}
+    <SocialLinkAnimation className="flex flex-wrap gap-y-1 sm:gap-x-1">
+      {links.map((link) => {
+        const mail = /^mailto:/i.test(link.url);
+        const label = link.platform || link.url;
+        return (
+          <a
+            key={link.id}
+            href={link.url}
+            target={mail ? undefined : '_blank'}
+            rel={mail ? undefined : 'noopener noreferrer'}
+            aria-label={label}
+            title={label}
+            className="profile-social-link flex size-11 items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current motion-safe:transition-transform motion-safe:hover:-translate-y-0.5"
+          >
+            <ConfigIcon
+              className="size-5 shrink-0"
+              aria-hidden="true"
+              icon={link.icon}
+            />
+          </a>
+        );
+      })}
     </SocialLinkAnimation>
   );
 }

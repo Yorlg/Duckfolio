@@ -1,15 +1,18 @@
 'use client';
 import { useEffect, useRef, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+
 const STROKEABLE_SHAPES =
   'path, line, polyline, polygon, circle, ellipse, rect';
 
 export function SocialLinkAnimation({
   children,
-  centered,
+  className,
 }: {
   children: ReactNode;
-  centered: boolean;
+  className: string;
 }) {
+  const { t } = useTranslation();
   const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -104,8 +107,8 @@ export function SocialLinkAnimation({
   return (
     <nav
       ref={navRef}
-      aria-label="Social links"
-      className={`profile-social-links flex flex-wrap gap-2 ${centered ? 'justify-center md:justify-start' : '-ml-1 justify-start'}`}
+      aria-label={t('profile.socialLinks')}
+      className={className}
     >
       {children}
     </nav>

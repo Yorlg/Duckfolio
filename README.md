@@ -24,7 +24,13 @@
 ## 🖼️ 页面预览
 
 ### 首页 - Profile
-![Preview](https://blog.yorlg.it/wp-content/uploads/2025/05/Duckfolio-Profile.png)
+
+在后台「站点配置 → 基础资料 → 首页样式」中切换。两套主题共用个人资料和社交链接，都跟随系统的「减少动态效果」设置。
+
+- **留白手记**（默认，`sprig`）：纯色背景，正文展示简介、第一个有名称和链接的项目，以及网站链接中 ID 为 `blog` 的随笔入口。手机上方的导航改用图标。
+- **像素牧场**（`minimal`）：小鸭、小鸡、小狗、草帽村民和草芽精灵随机在草地上散步。悬停、用键盘聚焦或触碰菜单和社交图标时，角色会靠近并提示入口名称。手机上四个菜单图标分两排显示。
+
+旧配置中的 `classic` 会自动使用「留白手记」，已选的 `minimal` 保持不变。
 
 ### 链接页 - Links
 ![Preview](https://blog.yorlg.it/wp-content/uploads/2025/05/Duckfolio-Links.png)

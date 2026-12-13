@@ -18,8 +18,8 @@ export function getMessages(scope: 'site' | 'admin' | 'editor' = 'site') {
     const { admin, translation } = loadLocale(locale);
     if (scope === 'site') return { translation };
     if (scope === 'editor') return { admin };
-    const { language, theme } = translation;
-    return { admin, translation: { language, theme } };
+    const { language, nav, profile, theme } = translation;
+    return { admin, translation: { language, nav, profile, theme } };
   };
   return { 'zh-CN': resources('zh-CN'), en: resources('en') };
 }

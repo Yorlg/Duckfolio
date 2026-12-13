@@ -3,6 +3,7 @@
     "name": "Yorlg",
     "bio": "欢迎来到我的个人主页.",
     "avatar": "/avatar.png",
+    "style": "sprig",
     "theme": {
       "avatar": "/avatar.png",
       "primary": "#776546",
@@ -17,12 +18,6 @@
       "icon": "Github"
     },
     {
-      "id": "email",
-      "platform": "Email",
-      "url": "mailto:i@yorlg.net",
-      "icon": "Mail"
-    },
-    {
       "id": "x",
       "platform": "Twitter",
       "url": "https://x.com/Yorlg233",
@@ -33,6 +28,12 @@
       "platform": "Telegram",
       "url": "https://t.me/Yorlg233",
       "icon": "Send"
+    },
+    {
+      "id": "email",
+      "platform": "Email",
+      "url": "mailto:i@yorlg.net",
+      "icon": "Mail"
     }
   ],
   "websiteLinks": [

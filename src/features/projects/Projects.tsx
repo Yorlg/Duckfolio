@@ -86,7 +86,6 @@ export function Projects({
                         className="size-9 shrink-0 text-[#121212]/18 transition-colors group-hover:text-[#121212]/45 dark:text-white/18 dark:group-hover:text-white/45"
                         fallback={TerminalSquare}
                         icon={project.icon}
-                        svgClassName="size-9 shrink-0 text-[#121212]/18 transition-colors group-hover:text-[#121212]/45 dark:text-white/18 dark:group-hover:text-white/45 [&_svg]:size-9"
                       />
                       <span className="min-w-0">
                         <span className="block text-lg font-medium text-[#121212]/55 transition-colors group-hover:text-[#121212] dark:text-white/55 dark:group-hover:text-white">

@@ -1,6 +1,7 @@
 import { createElement, type ComponentProps } from 'react';
 import * as LucideIcons from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import { renderSvgIcon } from './svg-icon';
 
 export type IconOption = {
   keywords: string[];
@@ -597,20 +598,14 @@ export function ConfigIcon({
   className,
   fallback: FallbackIcon = LucideIcons.Circle,
   icon,
-  svgClassName,
   ...props
 }: ComponentProps<LucideIcon> & {
   fallback?: LucideIcon;
   icon?: string;
-  svgClassName?: string;
 }) {
   if (icon?.trim().startsWith('<svg')) {
-    return (
-      <span
-        className={svgClassName || className}
-        dangerouslySetInnerHTML={{ __html: icon }}
-      />
-    );
+    const svg = renderSvgIcon(icon, className);
+    if (svg) return svg;
   }
 
   return createElement(resolveLucideIcon(icon) ?? FallbackIcon, {

@@ -1,5 +1,7 @@
 import { z } from 'zod';
 import { validAvatarTheme } from '@/lib/avatar-theme';
+import { DEFAULT_HOMEPAGE_STYLE, HOMEPAGE_STYLES } from './homepage-styles';
+
 // Settings previously accepted loosely typed fields and omitted lists. Normalize
 // those values instead of coercing null to the literal string "null".
 const text = z
@@ -20,12 +22,7 @@ const profileSchema = z
     avatar: text,
     bio: text,
     name: text,
-    style: z
-      .unknown()
-      .transform((value) =>
-        value === 'minimal' ? ('minimal' as const) : ('classic' as const),
-      )
-      .default('classic'),
+    style: z.enum(HOMEPAGE_STYLES).catch(DEFAULT_HOMEPAGE_STYLE),
     theme: z
       .unknown()
       .transform((value) => {

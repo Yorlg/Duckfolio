@@ -4,6 +4,8 @@
 @import 'tailwind-scrollbar-hide/v4';
 @import './base.css';
 @import './animations.css';
+@import './profile-sprig.css';
+@import './profile-pixel.css';
 @import './prose.css';
 @import './admin.css';
 

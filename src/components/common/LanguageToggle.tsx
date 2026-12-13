@@ -8,11 +8,30 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useTranslation } from 'react-i18next';
+import { Languages } from 'lucide-react';
 
-export function LanguageToggle() {
+export function LanguageToggle({ compact = false }: { compact?: boolean }) {
   const { t, i18n } = useTranslation();
   const language = i18n.resolvedLanguage === 'en' ? 'en' : 'zh-CN';
   const isChinese = language === 'zh-CN';
+  const changeLanguage = () =>
+    void i18n.changeLanguage(isChinese ? 'en' : 'zh-CN');
+
+  if (compact) {
+    const label = `${t('language.select')} · ${isChinese ? 'EN' : '中文'}`;
+    return (
+      <Button
+        aria-label={label}
+        title={label}
+        type="button"
+        variant="ghost"
+        size="icon"
+        onClick={changeLanguage}
+      >
+        <Languages aria-hidden="true" />
+      </Button>
+    );
+  }
 
   return (
     <DropdownMenu modal={false}>
@@ -36,7 +55,7 @@ export function LanguageToggle() {
         <DropdownMenuItem
           className="h-8 cursor-pointer justify-center rounded-sm px-3 py-0 text-sm font-medium text-[#121212]/65 focus:bg-[#121212]/[0.035] dark:text-white/65 dark:focus:bg-white/5"
           lang={isChinese ? 'en' : 'zh-CN'}
-          onSelect={() => void i18n.changeLanguage(isChinese ? 'en' : 'zh-CN')}
+          onSelect={changeLanguage}
         >
           {isChinese ? 'EN' : '中文'}
         </DropdownMenuItem>
