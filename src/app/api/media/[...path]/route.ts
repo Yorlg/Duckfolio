@@ -1,4 +1,4 @@
-import { readRepositoryMediaFile } from '@/lib/admin/content';
+import { readRepositoryMediaFile } from '@/features/media/server/repository';
 
 export const runtime = 'nodejs';
 

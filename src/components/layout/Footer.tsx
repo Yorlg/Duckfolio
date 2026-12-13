@@ -1,8 +1,6 @@
 export function Footer() {
   return (
-    <footer
-      className="relative z-10 py-6 mt-auto text-center text-[#121212]/60 dark:text-white/60 text-sm"
-    >
+    <footer className="relative z-10 mt-auto py-6 text-center text-sm text-[#121212]/60 dark:text-white/60">
       <a
         href="https://github.com/Yorlg/Duckfolio"
         target="_blank"

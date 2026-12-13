@@ -1,5 +1,5 @@
-import { getConfig } from '@/lib/config';
-import { getAdminStatus } from '@/lib/admin/content';
+import { getConfig } from '@/features/settings/server/config';
+import { getAdminStatus } from '@/features/admin/server/status';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';

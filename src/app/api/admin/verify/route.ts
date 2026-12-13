@@ -1,4 +1,4 @@
-import { isAdminAuthorized } from '@/lib/admin/content';
+import { isAdminAuthorized } from '@/server/auth/admin';
 
 export const runtime = 'nodejs';
 

@@ -1,49 +1,39 @@
 import { Analytics } from '@vercel/analytics/next';
-import type React from 'react';
-import '../styles/globals.css';
-import { getConfig } from '@/lib/config';
 import type { Metadata } from 'next';
-import { ThemeProvider } from '@/components/theme/theme-provider';
-// import { CustomCursor } from '@/components/interactive/custom-cursor';
-import { RootLayoutClient } from '@/components/layout/RootLayoutClient';
-import { LanguageProvider } from '@/components/layout/LanguageProvider';
-import { getMessages } from '@/lib/locales';
+import type { CSSProperties, ReactNode } from 'react';
+import { ThemeProvider } from '@/components/providers/ThemeProvider';
+import { getConfig } from '@/features/settings/server/config';
 import { validAvatarTheme } from '@/lib/avatar-theme';
+import '@/styles/globals.css';
 
 export function generateMetadata(): Metadata {
-  const config = getConfig();
-
+  const { profile } = getConfig();
   return {
-    title: config.profile.name,
-    description: config.profile.bio,
-    icons: {
-      icon: '/logo.png',
-      shortcut: '/logo.png',
-    },
+    title: profile.name,
+    description: profile.bio,
+    icons: { icon: '/logo.png', shortcut: '/logo.png' },
   };
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  const { profile } = getConfig();
-  const theme = validAvatarTheme(profile.theme, profile.avatar) ? profile.theme : undefined;
+export default function RootLayout({ children }: { children: ReactNode }) {
+  const { avatar, theme } = getConfig().profile;
+  const colors = validAvatarTheme(theme, avatar)
+    ? ({
+        '--theme-primary': theme.primary,
+        '--theme-secondary': theme.secondary,
+      } as CSSProperties)
+    : undefined;
+
   return (
-    <html lang="zh-CN" className="h-full" suppressHydrationWarning style={theme ? { '--theme-primary': theme.primary, '--theme-secondary': theme.secondary } as React.CSSProperties : undefined}>
+    <html
+      lang="zh-CN"
+      className="h-full"
+      suppressHydrationWarning
+      style={colors}
+    >
       <body className="h-full bg-background text-foreground">
-        <ThemeProvider
-          profile={profile}
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          {/* <CustomCursor /> */}
-          <LanguageProvider translations={getMessages()}>
-            <RootLayoutClient>{children}</RootLayoutClient>
-          </LanguageProvider>
+        <ThemeProvider avatar={colors ? undefined : avatar}>
+          {children}
         </ThemeProvider>
         <Analytics />
       </body>

@@ -29,6 +29,8 @@ overrides:
   undici@>=6.0.0 <6.28.1: 6.28.1
 
 allowBuilds:
+  '@tailwindcss/oxide': true
+  esbuild: true
   msgpackr-extract: true
   sharp: true
   unrs-resolver: true
@@ -45,11 +47,3 @@ allowedDeprecatedVersions:
   sourcemap-codec: '*'
   stable: '*'
   w3c-hr-time: '*'
-
-onlyBuiltDependencies:
-  - '@tailwindcss/oxide'
-  - esbuild
-  - msgpackr-extract
-  - sharp
-  - unrs-resolver
-  - workerd

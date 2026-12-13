@@ -1,53 +1,14 @@
-import fs from 'fs';
-import path from 'path';
-import matter from 'gray-matter';
-import Link from 'next/link';
-import { renderMarkdownToHtml } from '@/lib/markdown';
+import SiteNotFound from './(site)/not-found';
+import { SiteShell } from '@/components/layout/SiteShell';
+import { LanguageProvider } from '@/components/providers/LanguageProvider';
+import { getMessages } from '@/server/i18n';
 
-async function get404Content() {
-  try {
-    const filePath = path.join(process.cwd(), 'posts', '404.md');
-
-    if (!fs.existsSync(filePath)) {
-      return {
-        title: '404 - 页面未找到',
-        htmlContent: '<h1>404</h1><p>页面未找到</p>',
-      };
-    }
-
-    const fileContents = fs.readFileSync(filePath, 'utf8');
-    const { data, content } = matter(fileContents);
-
-    return {
-      title: data.title || '404 - 页面未找到',
-      htmlContent: await renderMarkdownToHtml(content),
-    };
-  } catch {
-    return {
-      title: '404 - 页面未找到',
-      htmlContent: '<h1>404</h1><p>页面未找到</p>',
-    };
-  }
-}
-
-export default async function NotFound() {
-  const { htmlContent } = await get404Content();
-
+export default function NotFound() {
   return (
-    <div className="site-page-enter flex flex-col items-center justify-center flex-1 min-h-screen">
-      <div className="text-center space-y-8">
-        <div
-          className="text-6xl font-light text-[#121212] dark:text-white"
-          dangerouslySetInnerHTML={{ __html: htmlContent }}
-        />
-
-        <Link
-          href="/"
-          className="inline-block text-sm text-[#121212]/60 dark:text-white/60 hover:text-[#121212] dark:hover:text-white transition-colors"
-        >
-          cd ..
-        </Link>
-      </div>
-    </div>
+    <LanguageProvider translations={getMessages()}>
+      <SiteShell>
+        <SiteNotFound />
+      </SiteShell>
+    </LanguageProvider>
   );
 }

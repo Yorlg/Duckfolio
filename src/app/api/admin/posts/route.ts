@@ -1,9 +1,9 @@
 import {
   handleDeletePost,
   handleGetPosts,
-  handlePublishPost,
   handleUpdatePost,
-} from '@/lib/admin/routes';
+  handlePublishPost,
+} from '@/features/posts/server/handlers';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';

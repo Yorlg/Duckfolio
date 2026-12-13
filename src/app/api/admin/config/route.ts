@@ -1,4 +1,4 @@
-import { handleSaveConfig } from '@/lib/admin/routes';
+import { handleSaveConfig } from '@/features/settings/server/handlers';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';

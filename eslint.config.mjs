@@ -1,40 +1,64 @@
-import { dirname } from 'path';
-import { fileURLToPath } from 'url';
-import { FlatCompat } from '@eslint/eslintrc';
+import { defineConfig } from 'eslint/config';
+import next from 'eslint-config-next/core-web-vitals';
+import typescript from 'eslint-config-next/typescript';
 import betterTailwindcss from 'eslint-plugin-better-tailwindcss';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const noApp = {
+  group: ['@/app/**', '**/app/**'],
+  message: 'Routes compose modules, not the reverse.',
+};
+const noServer = {
+  group: [
+    '@/server/**',
+    '**/server/**',
+    'node:fs',
+    'node:fs/**',
+    'fs',
+    'fs/**',
+  ],
+  message:
+    'Pass data from the server boundary instead of importing server code.',
+};
+const noFeatures = {
+  group: ['@/features/**', '**/features/**'],
+  message: 'Shared modules must not depend on business features.',
+};
 
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-});
-
-const eslintConfig = [
+export default defineConfig([
+  ...next,
+  ...typescript,
   {
-    ignores: ['.next/**', 'node_modules/**', 'out/**', 'dist/**'],
-  },
-  {
+    files: ['src/**/*.tsx'],
+    plugins: { 'better-tailwindcss': betterTailwindcss },
     settings: {
-      'better-tailwindcss': {
-        entryPoint: './src/styles/globals.css',
-      },
+      'better-tailwindcss': { entryPoint: './src/styles/globals.css' },
     },
+    rules: { 'better-tailwindcss/enforce-canonical-classes': 'warn' },
   },
-  ...compat.config({
-    extends: ['next/core-web-vitals', 'next/typescript'],
-    rules: {
-      '@next/next/no-duplicate-head': 'off',
-    },
-  }),
   {
-    plugins: {
-      'better-tailwindcss': betterTailwindcss,
-    },
+    files: ['src/{components,config,hooks,lib,types}/**/*.{ts,tsx}'],
     rules: {
-      'better-tailwindcss/enforce-canonical-classes': 'warn',
+      'no-restricted-imports': [
+        'error',
+        { patterns: [noApp, noFeatures, noServer] },
+      ],
     },
   },
-];
-
-export default eslintConfig;
+  {
+    files: ['src/server/**/*.ts'],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: [noApp, noFeatures] }],
+    },
+  },
+  {
+    files: ['src/features/**/*.{ts,tsx}'],
+    ignores: ['src/features/*/server/**'],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: [noApp, noServer] }],
+    },
+  },
+  {
+    files: ['src/features/*/server/**/*.{ts,tsx}'],
+    rules: { 'no-restricted-imports': ['error', { patterns: [noApp] }] },
+  },
+]);

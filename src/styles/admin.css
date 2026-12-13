@@ -1,0 +1,5 @@
+@layer components {
+  .admin-input {
+    @apply w-full rounded-lg border border-[#121212]/10 bg-white px-3 py-2 text-sm text-[#121212] transition-colors outline-none placeholder:text-[#121212]/30 focus:border-[#121212]/40 dark:border-white/10 dark:bg-[#111] dark:text-white dark:placeholder:text-white/30 dark:focus:border-white/40;
+  }
+}
