@@ -1,0 +1,51 @@
+'use client';
+
+import { AIChatPlugin } from '@platejs/ai/react';
+import { BlockSelectionPlugin } from '@platejs/selection/react';
+import {
+  type AnyPluginConfig,
+  type TElement,
+  getPluginTypes,
+  isHotkey,
+  KEYS,
+} from 'platejs';
+import type { PlateElementProps } from 'platejs/react';
+
+import { BlockSelection } from '@/features/editor/components/blocks/BlockSelection';
+
+export const hasSelectableClass = ({
+  attributes,
+  className,
+}: {
+  attributes: { className?: string };
+  className?: string;
+}) =>
+  [className, attributes.className]
+    .filter(Boolean)
+    .join(' ')
+    .includes('slate-selectable');
+
+export const BlockSelectionKit = [
+  BlockSelectionPlugin.configure(({ editor }) => ({
+    options: {
+      enableContextMenu: true,
+      isSelectable: (element) =>
+        !getPluginTypes(editor, [KEYS.column, KEYS.codeLine, KEYS.td]).includes(
+          element.type,
+        ),
+      onKeyDownSelecting: (editor, e) => {
+        if (isHotkey('mod+j')(e)) {
+          editor.getApi(AIChatPlugin).aiChat.show();
+        }
+      },
+    },
+    render: {
+      belowRootNodes: (props) => {
+        if (!hasSelectableClass(props)) return null;
+
+        const elementProps: PlateElementProps<TElement, AnyPluginConfig> = props;
+        return <BlockSelection {...elementProps} />;
+      },
+    },
+  })),
+];

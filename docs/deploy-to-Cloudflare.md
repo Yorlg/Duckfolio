@@ -4,6 +4,8 @@ Duckfolio 的 `/admin` 发布机制已经不依赖第三方 CMS。后台会通�
 
 ## 必要条件
 
+构建环境使用 Node.js 24.21.0 或更高版本及仓库指定的 pnpm，运行 `pnpm install --frozen-lockfile`。升级时只同步 `main` 的模板代码，保留 `deploy` 的 `posts/`、`photos/`（含 JSON 描述）、`content/media/`、`public/platform-config.json` 和站点图片。
+
 生产环境必须支持：
 
 - Next.js Route Handlers，也就是 `/api/admin/*` 这些服务端接口。
@@ -37,7 +39,7 @@ Cloudflare Workers 可以部署 Next.js，但需要使用 Cloudflare OpenNext ad
 1. 使用 `@opennextjs/cloudflare` 或 `wrangler deploy` 的 Next.js 自动配置。
 2. 确认生成的 Workers 配置启用了 `nodejs_compat`。
 3. 在 Workers & Pages 的 Variables and Secrets 中配置 `ADMIN_PASSWORD`、`GITHUB_TOKEN` 等敏感值为 Secret。
-4. 使用 `pnpm run preview` 在 Workers runtime 里预览后再部署。
+4. 按所选适配器的预览命令在 Workers runtime 中验证页面和后台接口，再部署。仓库未预装 Workers 适配器。
 
 ## 注意点
 

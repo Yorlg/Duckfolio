@@ -1,0 +1,26 @@
+'use client';
+
+import { CodeBlockRules } from '@platejs/code-block';
+import {
+  CodeBlockPlugin,
+  CodeLinePlugin,
+  CodeSyntaxPlugin,
+} from '@platejs/code-block/react';
+import { lowlight } from './lowlight';
+
+import {
+  CodeBlockElement,
+  CodeLineElement,
+  CodeSyntaxLeaf,
+} from '@/features/editor/nodes/interactive/CodeBlockNode';
+
+export const CodeBlockKit = [
+  CodeBlockPlugin.configure({
+    inputRules: [CodeBlockRules.markdown({ on: 'match' })],
+    node: { component: CodeBlockElement },
+    options: { lowlight },
+    shortcuts: { toggle: { keys: 'mod+alt+8' } },
+  }),
+  CodeLinePlugin.withComponent(CodeLineElement),
+  CodeSyntaxPlugin.withComponent(CodeSyntaxLeaf),
+];

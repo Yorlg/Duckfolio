@@ -6,7 +6,7 @@
       "dom.iterable",
       "esnext"
     ],
-    "allowJs": true,
+    "allowImportingTsExtensions": true,
     "skipLibCheck": true,
     "strict": true,
     "noEmit": true,
@@ -25,22 +25,17 @@
     "paths": {
       "@/*": [
         "./src/*"
-      ],
-      "@/public/*": [
-        "./public/*"
-      ],
-      "@/types/*": [
-        "./types/*"
       ]
-    }
+    },
+    "allowJs": true
   },
   "include": [
-    "types/next-env.d.ts",
-    "**/*.ts",
-    "**/*.tsx",
-    ".next/types/**/*.ts",
+    "next-env.d.ts",
     "next.config.ts",
-    "types/**/*.d.ts",
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "tests/**/*.ts",
+    ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [

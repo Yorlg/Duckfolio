@@ -1,0 +1,498 @@
+@import '@fontsource/jersey-10/400.css';
+
+:is(.site-shell, .profile-preview):has(.profile-pixel) {
+  --sky: #a3dbff;
+  --haze: #f0fffa;
+  --cloud: #fffef3;
+  --grass: #b3d876;
+  --shade: #68a856;
+  --tips: #e3f579;
+  --depth: #6c9cbd;
+  --pixel-ink: #20344b;
+  color: var(--pixel-ink);
+  background: linear-gradient(var(--sky), var(--haze) 88%);
+}
+
+.dark :is(.site-shell, .profile-preview):has(.profile-pixel) {
+  --sky: #1d2345;
+  --haze: #595190;
+  --cloud: #626ba7;
+  --grass: #275459;
+  --shade: #193e51;
+  --tips: #88b971;
+  --depth: #a55454;
+  --pixel-ink: #fff8d9;
+}
+
+.site-shell:has(.profile-home) {
+  --edge: clamp(1.5rem, 5vw, 6rem);
+  --inset: clamp(1.25rem, 4svh, 3.5rem);
+  min-height: 100svh;
+  padding: var(--inset) var(--edge);
+
+  > header {
+    position: static;
+    padding: 0;
+    background: none;
+    backdrop-filter: none;
+  }
+
+  > main {
+    width: 100%;
+    padding-inline: 0;
+  }
+
+  > footer {
+    position: absolute;
+    z-index: 20;
+    right: var(--edge);
+    bottom: var(--inset);
+    padding: 0;
+    color: inherit;
+
+    a {
+      display: flex;
+      align-items: center;
+      min-height: 2.75rem;
+    }
+  }
+}
+
+/* The lawn continues behind the social links even if they wrap. */
+.profile-home .profile-contacts {
+  position: relative;
+  padding-top: 0.5rem;
+}
+
+.profile-home .profile-contacts::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -1px calc(-1 * var(--edge)) calc(-1 * var(--inset));
+  background: var(--grass);
+}
+
+.pixel-sky,
+.pixel-meadow {
+  position: absolute;
+  z-index: -1;
+  inset-inline: calc(-1 * var(--edge, 0px));
+  pointer-events: none;
+  overflow: clip;
+}
+
+.pixel-sky {
+  inset-block: 0;
+}
+
+.pixel-sky svg,
+.pixel-meadow svg,
+.profile-pixel .profile-routes svg {
+  shape-rendering: crispEdges;
+}
+
+.pixel-light {
+  position: absolute;
+  width: 6.5%;
+  top: 8%;
+  right: 14%;
+}
+
+.pixel-moon,
+.dark .pixel-sun {
+  display: none;
+}
+
+.dark .pixel-moon {
+  display: block;
+}
+
+.pixel-clouds {
+  position: absolute;
+  top: 3%;
+  width: 100%;
+  color: var(--cloud);
+  overflow: visible;
+}
+
+/* Leave room for the walkers below the last row of links. */
+.profile-stage,
+.profile-preview:has(.profile-pixel) {
+  --walker-size: clamp(2.5rem, min(6.4cqi, 9svh), 6rem);
+  --bank-height: max(2.25rem, 5vw);
+  padding-bottom: calc(var(--walker-size) + var(--bank-height) / 2);
+}
+
+.pixel-meadow {
+  bottom: 0;
+  height: calc(var(--walker-size) + var(--bank-height));
+  color: var(--shade);
+}
+
+.pixel-bank {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: var(--bank-height);
+}
+
+.pixel-walk {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  width: var(--walker-size);
+  bottom: calc(var(--bank-height) * 0.43);
+  transform: translateX(6vw);
+}
+
+.profile-preview .pixel-walk {
+  transform: translateX(6cqi);
+}
+
+.pixel-walk svg {
+  width: 100%;
+  transform-origin: 50% 80%;
+  transform: scaleX(var(--face, 1)) rotate(var(--tilt, 0deg));
+}
+
+.pixel-walk[data-left] {
+  --face: -1;
+}
+
+.pixel-walk[data-look='up'] {
+  --tilt: -12deg;
+}
+
+.pixel-walk[data-look='down'] {
+  --tilt: 14deg;
+}
+
+.pixel-walk[data-look]::after {
+  content: attr(data-label);
+  position: absolute;
+  top: 30%;
+  left: calc(100% + 0.65rem);
+  transform: translateY(-50%);
+  width: max-content;
+  max-width: min(34vw, 12rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0.22em 0.55em;
+  color: #20344b;
+  background: #fffdf1;
+  font-size: clamp(0.75rem, 1.2vw, 1rem);
+  font-weight: 600;
+  box-shadow:
+    0 0 0 2px currentColor,
+    0 4px 0 1px #1a385331;
+}
+
+.pixel-walk[data-flip]::after {
+  right: calc(100% + 0.65rem);
+  left: auto;
+}
+
+.pixel-walk[data-look='down']::after {
+  top: 65%;
+}
+
+.profile-pixel {
+  --title: 20em;
+  --icon: min(8cqi, 12svh, 8.5rem);
+  --copy: clamp(1rem, 1.35em, 1.25rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  width: min(100%, 72em);
+  gap: 4.6em;
+  margin-inline: auto;
+  font-size: min(1cqi, 1.5svh, 1.125rem);
+  text-align: center;
+}
+
+.profile-pixel .profile-identity {
+  display: grid;
+  justify-items: center;
+  max-width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.6em;
+}
+
+.profile-pixel .profile-name {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  font-family: 'Jersey 10', system-ui, sans-serif;
+  font-size: max(2rem, calc(var(--title) * var(--name-scale)));
+  line-height: 0.92;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-shadow: 0 0.035em var(--depth);
+}
+
+.pixel-intro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  font-size: var(--copy);
+  max-width: 100%;
+}
+
+.pixel-intro .profile-avatar {
+  flex: none;
+  width: 2.5em;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  box-shadow:
+    0 0 0 0.12em #fffdf1,
+    0 0 0 0.25em #24384c;
+}
+
+.pixel-intro .profile-bio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  width: fit-content;
+  position: relative;
+  max-width: 32em;
+  padding: 0.52em 0.9em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  white-space: pre-line;
+  letter-spacing: 0.06em;
+  line-height: 1.55;
+  color: #20344b;
+  background: #fffdf1;
+  box-shadow:
+    0 0 0 0.15em currentColor,
+    0 0.32em 0 0.12em #1a385331;
+}
+
+.profile-avatar + .profile-bio::before {
+  content: '';
+  position: absolute;
+  left: -0.3em;
+  top: calc(50% - 0.3em);
+  width: 0.6em;
+  height: 0.6em;
+  rotate: 45deg;
+  background: inherit;
+  box-shadow: -0.14em 0.14em currentColor;
+}
+
+/* Stack the translations to keep the links still when their hints change. */
+.pixel-intro .profile-bio > span {
+  grid-area: 1 / 1;
+  align-self: center;
+}
+
+.pixel-intro [data-hint] {
+  display: grid;
+  align-content: center;
+  height: 100%;
+  background: #fffdf1;
+  visibility: hidden;
+  user-select: none;
+}
+
+/* A stationary pointer shouldn't mask a keyboard selection. */
+.profile-pixel {
+  &:has([data-route='links']:focus-visible) [data-hint='links'],
+  &:has([data-route='blog']:focus-visible) [data-hint='blog'],
+  &:has([data-route='projects']:focus-visible) [data-hint='projects'],
+  &:has([data-route='photos']:focus-visible) [data-hint='photos'] {
+    visibility: visible;
+  }
+
+  &:not(:has(a:focus-visible)) {
+    &:has([data-route='links']:hover) [data-hint='links'],
+    &:has([data-route='blog']:hover) [data-hint='blog'],
+    &:has([data-route='projects']:hover) [data-hint='projects'],
+    &:has([data-route='photos']:hover) [data-hint='photos'] {
+      visibility: visible;
+    }
+  }
+}
+
+.profile-pixel .profile-routes {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  justify-items: center;
+}
+
+.profile-routes > :is(a, span) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 90%;
+  gap: 0.5em;
+  font-size: var(--copy);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.profile-routes a {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+}
+
+.profile-routes a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.profile-routes a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 0.2em;
+}
+
+.profile-pixel .profile-routes svg {
+  width: var(--icon);
+  max-width: 85%;
+  filter: drop-shadow(0 0.22em #1c36552b);
+}
+
+.profile-preview:has(.profile-pixel) {
+  --walker-size: 6.4cqi;
+  --bank-height: 5cqi;
+  padding-bottom: 8.9%;
+}
+
+.profile-preview .profile-pixel {
+  --icon: 8cqi;
+  --copy: 1.75em;
+  font-size: 1cqi;
+}
+
+.profile-preview .profile-name {
+  font-size: calc(var(--title) * var(--name-scale));
+}
+
+.profile-preview .profile-bio {
+  white-space: nowrap;
+}
+
+.profile-preview .pixel-intro .profile-bio > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 40rem) and (orientation: portrait), (max-width: 30rem) {
+  .profile-stage .profile-pixel {
+    --title: min(44em, 18svh);
+    --icon: clamp(3rem, 9svh, 5rem);
+    width: 100%;
+    gap: clamp(1.75rem, 6svh, 3.5rem);
+  }
+
+  .profile-stage .profile-pixel .profile-identity {
+    gap: 1.1rem;
+  }
+
+  .profile-stage .profile-pixel .profile-routes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: clamp(0.75rem, 3svh, 2rem);
+    width: min(92%, 23rem);
+  }
+
+  .profile-stage .pixel-clouds {
+    width: 133%;
+    left: -13%;
+    top: 9%;
+  }
+
+  .profile-stage .pixel-light {
+    width: 13%;
+    top: 2%;
+  }
+}
+
+@media (max-height: 32rem) and (orientation: landscape) {
+  .profile-stage .profile-pixel {
+    --title: 13em;
+    --icon: 2.75em;
+    width: min(100%, 36rem);
+    gap: 2.6em;
+  }
+
+  .site-shell:has(.profile-home) {
+    --inset: 0.625rem;
+  }
+
+  .profile-stage {
+    --walker-size: 2rem;
+    --bank-height: 5vw;
+    padding-bottom: calc(2rem + 2.5vw);
+  }
+
+  .profile-stage .profile-pixel .profile-identity {
+    gap: 1em;
+  }
+
+  .profile-home .profile-contacts {
+    padding-top: 0;
+  }
+
+  .profile-stage .pixel-intro {
+    font-size: 0.875rem;
+  }
+
+  .profile-stage .pixel-sky {
+    display: flex;
+    align-items: center;
+  }
+
+  .profile-stage .pixel-clouds {
+    top: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .profile-stage .pixel-clouds g {
+    animation: pixel-drift 10s steps(36) alternate infinite;
+  }
+
+  .profile-stage .pixel-clouds g + g {
+    animation-direction: alternate-reverse;
+    animation-duration: 7s;
+  }
+
+  .profile-stage .pixel-walk:not([data-look]) svg {
+    animation: pixel-bob 0.45s steps(2) alternate infinite;
+  }
+
+  .pixel-walk[data-look]::after {
+    animation: site-fade-in 180ms ease-out;
+  }
+
+  .profile-pixel .profile-routes svg {
+    transition: translate 150ms steps(3);
+  }
+
+  .profile-pixel .profile-routes a:is(:hover, :focus-visible) svg {
+    translate: 0 -7%;
+  }
+}
+
+@keyframes pixel-drift {
+  from {
+    transform: translateX(-7%);
+  }
+  to {
+    transform: translateX(9%);
+  }
+}
+
+@keyframes pixel-bob {
+  to {
+    translate: 0 -6%;
+  }
+}

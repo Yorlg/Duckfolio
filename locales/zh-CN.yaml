@@ -5,8 +5,21 @@ nav:
   projects: 项目
   photos: 照片
 profile:
-  greeting: 你好，
-  introduction: "我是 "
+  socialLinks: 社交链接
+  sprig:
+    welcome: 欢迎来到我的个人主页.
+    site: 我用 <0/> 搭了这个小站。
+    siteWithProject: 我用 <0/> 搭了这个小站，
+    terminal: 也做了网页终端 <0/>。
+    project: 也做了 <0/>。
+    notes: 想看随笔，可以翻翻 <0/>。
+    notebook: 我的小本本
+    contact: 在这里找到我
+  visit:
+    links: 去朋友的小站串个门
+    blog: 翻翻文章和随笔
+    projects: 看看我做的项目
+    photos: 打开相册，看看照片
 links:
   heading: 友链
   description: 在互联网的一角，遇见有趣的人与他们的小站。
@@ -75,9 +88,9 @@ admin:
   photoTooLarge: "{{name}}：照片大小不能超过 50 MB。"
   dashboard: 首页
   homepageStyle: 首页样式
-  classicHomepageStyle: 经典布局 — 大头像与个人介绍
-  minimalHomepageStyle: 极简名片 — 左文右图
-  homepageStyleHint: 保存配置后生效；GitHub 部署模式需等待重新部署。未设置时使用经典布局。
+  sprigHomepageStyle: 留白手记
+  minimalHomepageStyle: 像素牧场
+  homepageStyleHint: 默认使用「留白手记」。保存配置后生效；GitHub 部署模式需等待重新部署。
   contentOverviewAndPublishingStatus: 内容概览和发布状态。
   loadingOverviewData: 正在读取概览数据...
   totalPosts: 文章总数

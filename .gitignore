@@ -12,6 +12,8 @@
 
 # Next.js
 /.next/
+/next-env.d.ts
+*.tsbuildinfo
 /out/
 
 # 生产环境
@@ -45,6 +47,7 @@ yarn-error.log*
 # 内容数据 - main 分支忽略，deploy 分支需要包含
 /posts/
 /photos/
+/content/media/
 
 # Local Codex dev server logs
 .codex-next-dev.*
